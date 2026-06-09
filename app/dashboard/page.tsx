@@ -9,15 +9,9 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import {
-<<<<<<< HEAD
   TrendingUp, Users, CheckSquare, Star, AlertTriangle,
   Zap, ArrowRight, Database
 } from 'lucide-react'
-=======
-  ChartIncreaseIcon, UserGroupIcon, CheckListIcon, StarIcon, AlertCircleIcon,
-  ZapIcon, ArrowRight01Icon, Database01Icon
-} from 'hugeicons-react'
->>>>>>> e44a09ca628449c966d995d75a4249b271e4a8e3
 import Link from 'next/link'
 
 interface DashboardData {
@@ -49,19 +43,11 @@ const moduleColors: Record<string, string> = {
 }
 
 const moduleIcons: Record<string, React.ReactNode> = {
-<<<<<<< HEAD
   revenue: <TrendingUp className="h-3 w-3" />,
   customer: <Users className="h-3 w-3" />,
   service: <Star className="h-3 w-3" />,
   operations: <CheckSquare className="h-3 w-3" />,
   executive: <Zap className="h-3 w-3" />,
-=======
-  revenue: <ChartIncreaseIcon className="h-3 w-3" />,
-  customer: <UserGroupIcon className="h-3 w-3" />,
-  service: <StarIcon className="h-3 w-3" />,
-  operations: <CheckListIcon className="h-3 w-3" />,
-  executive: <ZapIcon className="h-3 w-3" />,
->>>>>>> e44a09ca628449c966d995d75a4249b271e4a8e3
 }
 
 function timeAgo(dateStr: string): string {
@@ -92,11 +78,11 @@ export default function DashboardPage() {
   if (!data) {
     return (
       <div className="space-y-6">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-32 rounded-xl" />)}
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          <Skeleton className="col-span-2 h-64 rounded-xl" />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <Skeleton className="md:col-span-2 h-64 rounded-xl" />
           <Skeleton className="h-64 rounded-xl" />
         </div>
       </div>
@@ -112,21 +98,17 @@ export default function DashboardPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">Operations Dashboard</h1>
-          <p className="text-sm text-muted-foreground">Apex Digital Agency — AI Intelligence Overview</p>
+          <p className="text-sm text-muted-foreground">Vigil — AI Intelligence Overview</p>
         </div>
         <Button variant="outline" size="sm" onClick={handleSeed} disabled={seeding} className="self-start sm:self-auto shrink-0">
-          <Database01Icon className="mr-2 h-4 w-4" />
+          <Database className="mr-2 h-4 w-4" />
           {seeding ? 'Seeding…' : 'Load Demo Data'}
         </Button>
       </div>
 
       {isEmpty && (
         <Alert>
-<<<<<<< HEAD
           <Database className="h-4 w-4" />
-=======
-          <Database01Icon className="h-4 w-4" />
->>>>>>> e44a09ca628449c966d995d75a4249b271e4a8e3
           <AlertDescription>
             No data yet. Click <strong>Load Demo Data</strong> above to populate the system with 3 weeks of realistic agency data.
           </AlertDescription>
@@ -138,11 +120,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Leads This Week</CardTitle>
-<<<<<<< HEAD
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
-=======
-            <ChartIncreaseIcon className="h-4 w-4 text-muted-foreground" />
->>>>>>> e44a09ca628449c966d995d75a4249b271e4a8e3
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.leadsThisWeek}</div>
@@ -153,11 +131,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Open Issues</CardTitle>
-<<<<<<< HEAD
             <Users className="h-4 w-4 text-muted-foreground" />
-=======
-            <UserGroupIcon className="h-4 w-4 text-muted-foreground" />
->>>>>>> e44a09ca628449c966d995d75a4249b271e4a8e3
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.openIssues}</div>
@@ -173,11 +147,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Pending Tasks</CardTitle>
-<<<<<<< HEAD
             <CheckSquare className="h-4 w-4 text-muted-foreground" />
-=======
-            <CheckListIcon className="h-4 w-4 text-muted-foreground" />
->>>>>>> e44a09ca628449c966d995d75a4249b271e4a8e3
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.pendingTasks}</div>
@@ -193,11 +163,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Satisfaction Score</CardTitle>
-<<<<<<< HEAD
             <Star className="h-4 w-4 text-muted-foreground" />
-=======
-            <StarIcon className="h-4 w-4 text-muted-foreground" />
->>>>>>> e44a09ca628449c966d995d75a4249b271e4a8e3
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.satisfactionScore}%</div>
@@ -243,19 +209,11 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent className="space-y-2">
             {[
-<<<<<<< HEAD
               { label: 'Revenue Intelligence', href: '/revenue', icon: TrendingUp, color: 'text-blue-500' },
               { label: 'Customer Intelligence', href: '/customers', icon: Users, color: 'text-purple-500' },
               { label: 'Service Intelligence', href: '/service', icon: Star, color: 'text-amber-500' },
               { label: 'Team Operations', href: '/operations', icon: CheckSquare, color: 'text-green-500' },
               { label: 'Executive Brief', href: '/executive', icon: Zap, color: 'text-rose-500' },
-=======
-              { label: 'Revenue Intelligence', href: '/revenue', icon: ChartIncreaseIcon, color: 'text-blue-500' },
-              { label: 'Customer Intelligence', href: '/customers', icon: UserGroupIcon, color: 'text-purple-500' },
-              { label: 'Service Intelligence', href: '/service', icon: StarIcon, color: 'text-amber-500' },
-              { label: 'Team Operations', href: '/operations', icon: CheckListIcon, color: 'text-green-500' },
-              { label: 'Executive Brief', href: '/executive', icon: ZapIcon, color: 'text-rose-500' },
->>>>>>> e44a09ca628449c966d995d75a4249b271e4a8e3
             ].map((item) => (
               <Link key={item.href} href={item.href}>
                 <div className="flex items-center justify-between rounded-md p-2 hover:bg-muted transition-colors cursor-pointer">
@@ -263,11 +221,7 @@ export default function DashboardPage() {
                     <item.icon className={`h-4 w-4 ${item.color}`} />
                     <span className="text-sm">{item.label}</span>
                   </div>
-<<<<<<< HEAD
                   <ArrowRight className="h-3 w-3 text-muted-foreground" />
-=======
-                  <ArrowRight01Icon className="h-3 w-3 text-muted-foreground" />
->>>>>>> e44a09ca628449c966d995d75a4249b271e4a8e3
                 </div>
               </Link>
             ))}
@@ -275,17 +229,10 @@ export default function DashboardPage() {
             <Link href="/ingest">
               <div className="flex items-center justify-between rounded-md p-2 hover:bg-muted transition-colors cursor-pointer">
                 <div className="flex items-center gap-2">
-<<<<<<< HEAD
                   <Database className="h-4 w-4 text-muted-foreground" />
                   <span className="text-sm">Ingest New Data</span>
                 </div>
                 <ArrowRight className="h-3 w-3 text-muted-foreground" />
-=======
-                  <Database01Icon className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-sm">Ingest New Data</span>
-                </div>
-                <ArrowRight01Icon className="h-3 w-3 text-muted-foreground" />
->>>>>>> e44a09ca628449c966d995d75a4249b271e4a8e3
               </div>
             </Link>
           </CardContent>
@@ -295,11 +242,7 @@ export default function DashboardPage() {
       {/* Critical Alerts */}
       {stats.criticalIssues > 0 && (
         <Alert variant="destructive">
-<<<<<<< HEAD
           <AlertTriangle className="h-4 w-4" />
-=======
-          <AlertCircleIcon className="h-4 w-4" />
->>>>>>> e44a09ca628449c966d995d75a4249b271e4a8e3
           <AlertDescription>
             {stats.criticalIssues} critical client {stats.criticalIssues === 1 ? 'issue requires' : 'issues require'} immediate attention.{' '}
             <Link href="/customers" className="font-medium underline underline-offset-2">View issues →</Link>
