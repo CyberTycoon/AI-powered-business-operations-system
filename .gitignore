@@ -1,0 +1,19 @@
+# v0 sandbox internal files
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+.snowflake/
+.v0-trash/
+.vercel/
+
+# Environment variables
+.env*.local
+<<<<<<< HEAD
+.env
+=======
+>>>>>>> e44a09ca628449c966d995d75a4249b271e4a8e3
+
+# Common ignores
+node_modules
+.next/
+.DS_Store
