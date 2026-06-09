@@ -87,7 +87,7 @@ export default function RevenuePage() {
         <p className="text-sm text-muted-foreground">AI-scored leads and new business inquiries</p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium">Total Leads</CardTitle>
@@ -121,6 +121,7 @@ export default function RevenuePage() {
           <CardDescription>Click any row to view full AI analysis</CardDescription>
         </CardHeader>
         <CardContent className="p-0">
+          <div className="overflow-x-auto">
           {loading ? (
             <div className="p-6 space-y-3">
               {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-12 w-full" />)}
@@ -134,15 +135,12 @@ export default function RevenuePage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Company</TableHead>
-                  <TableHead>Category</TableHead>
-<<<<<<< HEAD
-                  <TableHead>Source</TableHead>
-=======
->>>>>>> e44a09ca628449c966d995d75a4249b271e4a8e3
+                  <TableHead className="hidden sm:table-cell">Category</TableHead>
+                  <TableHead className="hidden md:table-cell">Source</TableHead>
                   <TableHead>Score</TableHead>
                   <TableHead>Urgency</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Received</TableHead>
+                  <TableHead className="hidden sm:table-cell">Status</TableHead>
+                  <TableHead className="hidden lg:table-cell">Received</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -158,18 +156,15 @@ export default function RevenuePage() {
                         <p className="text-xs text-muted-foreground">{lead.contactName}</p>
                       </div>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="hidden sm:table-cell">
                       <span className="text-sm">{lead.aiCategory ?? '—'}</span>
                     </TableCell>
-                    <TableCell>
-<<<<<<< HEAD
+                    <TableCell className="hidden md:table-cell">
                       <Badge variant="outline" className="text-xs font-normal">
                         {(lead as any).source ?? 'Manual Entry'}
                       </Badge>
                     </TableCell>
                     <TableCell>
-=======
->>>>>>> e44a09ca628449c966d995d75a4249b271e4a8e3
                       {lead.aiScore != null ? (
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-medium w-6">{lead.aiScore}</span>
@@ -184,13 +179,13 @@ export default function RevenuePage() {
                         </Badge>
                       ) : '—'}
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="hidden sm:table-cell">
                       <div className="flex items-center gap-1 text-sm capitalize">
                         {statusIcon[lead.status]}
                         {lead.status}
                       </div>
                     </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
+                    <TableCell className="hidden lg:table-cell text-sm text-muted-foreground">
                       {timeAgo(lead.createdAt)}
                     </TableCell>
                   </TableRow>
@@ -198,6 +193,7 @@ export default function RevenuePage() {
               </TableBody>
             </Table>
           )}
+          </div>
         </CardContent>
       </Card>
 
